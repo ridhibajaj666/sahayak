@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak — AI-Powered Rural Document Verification</title>
+    <meta name="description" content="Sahayak bridges the gap between rural Indian farmers and banking systems by processing handwritten land documents using AI-powered OCR and tampering detection.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/index.css">
+</head>
+<body>
+    <!-- ═══════════════ HEADER / NAV ═══════════════ -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a href="#hero" class="header__logo">
+                <span class="logo-devanagari">सहायक</span>
+                <span class="logo-english">SAHAYAK</span>
+            </a>
+            <nav class="header__nav">
+                <a href="#upload" class="nav-link" data-section="upload">Upload</a>
+                <a href="#results" class="nav-link" data-section="results">Results</a>
+                <a href="#audit" class="nav-link" data-section="audit">Audit Trail</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+            </nav>
+            <div class="header__status" id="connection-status">
+                <span class="status-dot status-dot--connecting"></span>
+                <span class="status-text">Connecting…</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero__mesh"></div>
+        <div class="hero__content animate-on-scroll">
+            <h1 class="hero__title">
+                Bridging the Gap Between<br>
+                <span class="text-gradient">Rural Farmers</span> and
+                <span class="text-gradient-alt">Banking Systems</span>
+            </h1>
+            <p class="hero__subtitle">
+                Millions of Indian farmers submit handwritten land records in local languages
+                for agricultural loans — but bank systems can't read them. Sahayak uses AI-powered
+                OCR, data extraction, and tampering detection to close this gap.
+            </p>
+            <div class="hero__actions">
+                <a href="#upload" class="btn btn-primary btn-lg">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Start Verification
+                </a>
+                <a href="#about" class="btn btn-outline btn-lg">Learn More</a>
+            </div>
+            <div class="hero__stats">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Indic Scripts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">AI Layers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">~8s</span>
+                    <span class="stat-label">Processing</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Local</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ UPLOAD ═══════════════ -->
+    <section class="section" id="upload">
+        <div class="container">
+            <h2 class="section__title animate-on-scroll">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload Document
+            </h2>
+
+            <div class="upload-grid">
+                <!-- Dropzone -->
+                <div class="card card-glass dropzone" id="dropzone">
+                    <div class="dropzone__content" id="dropzone-content">
+                        <svg class="dropzone__icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="12" y1="18" x2="12" y2="12"/>
+                            <polyline points="9 15 12 12 15 15"/>
+                        </svg>
+                        <p class="dropzone__text">Drag & drop your document here</p>
+                        <p class="dropzone__hint">or click to browse • JPEG, PNG, TIFF, BMP • Max 20MB</p>
+                        <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.tiff,.tif,.bmp" hidden>
+                    </div>
+                    <div class="dropzone__preview" id="dropzone-preview" style="display:none;">
+                        <img id="preview-image" alt="Document preview">
+                        <div class="dropzone__file-info" id="file-info"></div>
+                        <button class="btn btn-outline btn-sm" id="clear-file">✕ Clear</button>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="upload-controls card card-glass">
+                    <div class="control-group">
+                        <label for="language-select" class="control-label">Language</label>
+                        <select id="language-select" class="select">
+                            <option value="auto">🔍 Auto-detect</option>
+                            <option value="hin">🇮🇳 Hindi (Devanagari)</option>
+                            <option value="tel">🇮🇳 Telugu</option>
+                            <option value="tam">🇮🇳 Tamil</option>
+                            <option value="kan">🇮🇳 Kannada</option>
+                            <option value="eng">🇬🇧 English</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="doctype-select" class="control-label">Document Type</label>
+                        <select id="doctype-select" class="select">
+                            <option value="auto">🔍 Auto-detect</option>
+                            <option value="KHASRA">📄 Khasra</option>
+                            <option value="KHATAUNI">📄 Khatauni</option>
+                            <option value="PATTADAR_PASSBOOK">📄 Pattadar Passbook</option>
+                            <option value="RTC">📄 RTC (Record of Rights)</option>
+                            <option value="PATTA_CHITTA">📄 Patta Chitta</option>
+                            <option value="KCC_APPLICATION">📄 KCC Application</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-lg btn-block" id="process-btn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Process Document
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ PROCESSING ═══════════════ -->
+    <section class="section section--processing" id="processing" style="display:none;">
+        <div class="container">
+            <h2 class="section__title">Processing Pipeline</h2>
+            <div class="pipeline">
+                <div class="pipeline__layer" id="pipeline-layer-1" data-layer="1">
+                    <div class="pipeline__dot"></div>
+                    <div class="pipeline__info">
+                        <h3>Layer 1: Document Ingestion & OCR</h3>
+                        <p class="pipeline__status">Waiting…</p>
+                        <p class="pipeline__duration"></p>
+                    </div>
+                </div>
+                <div class="pipeline__connector"></div>
+                <div class="pipeline__layer" id="pipeline-layer-2" data-layer="2">
+                    <div class="pipeline__dot"></div>
+                    <div class="pipeline__info">
+                        <h3>Layer 2: Data Extraction & Verification</h3>
+                        <p class="pipeline__status">Waiting…</p>
+                        <p class="pipeline__duration"></p>
+                    </div>
+                </div>
+                <div class="pipeline__connector"></div>
+                <div class="pipeline__layer" id="pipeline-layer-3" data-layer="3">
+                    <div class="pipeline__dot"></div>
+                    <div class="pipeline__info">
+                        <h3>Layer 3: Tampering Detection & Audit</h3>
+                        <p class="pipeline__status">Waiting…</p>
+                        <p class="pipeline__duration"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ RESULTS ═══════════════ -->
+    <section class="section" id="results" style="display:none;">
+        <div class="container">
+            <h2 class="section__title">Verification Results</h2>
+            <div class="results-grid">
+                <!-- Verdict Card -->
+                <div class="card card-glass verdict-card" id="verdict-card">
+                    <div class="verdict-badge" id="verdict-badge">—</div>
+                    <div class="verdict-gauge" id="verdict-gauge">
+                        <svg viewBox="0 0 120 120" class="gauge-svg">
+                            <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+                            <circle cx="60" cy="60" r="52" class="gauge-fill" id="gauge-fill"/>
+                        </svg>
+                        <span class="gauge-value" id="gauge-value">0%</span>
+                    </div>
+                    <div class="verdict-meta">
+                        <p><strong>Processing Time:</strong> <span id="verdict-time">—</span></p>
+                        <p><strong>Document ID:</strong> <span id="verdict-docid">—</span></p>
+                    </div>
+                </div>
+
+                <!-- OCR Text -->
+                <div class="card card-glass" id="ocr-panel">
+                    <h3 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        Extracted Text
+                    </h3>
+                    <div class="ocr-meta" id="ocr-meta"></div>
+                    <pre class="ocr-text" id="ocr-text">No text extracted yet.</pre>
+                </div>
+
+                <!-- Structured Data -->
+                <div class="card card-glass" id="fields-panel">
+                    <h3 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        Structured Data
+                    </h3>
+                    <div class="validation-bar" id="validation-bar">
+                        <div class="validation-bar__fill" id="validation-fill"></div>
+                        <span class="validation-bar__label" id="validation-label">Validation: —</span>
+                    </div>
+                    <div class="fields-list" id="fields-list">
+                        <p class="text-muted">No fields extracted yet.</p>
+                    </div>
+                </div>
+
+                <!-- Tampering -->
+                <div class="card card-glass" id="tampering-panel">
+                    <h3 class="card__title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Tampering Analysis
+                    </h3>
+                    <div class="tampering-gauge" id="tampering-gauge">
+                        <div class="risk-badge" id="risk-badge">—</div>
+                        <div class="risk-score">Risk Score: <span id="risk-score">0</span>/100</div>
+                    </div>
+                    <div class="sub-scores" id="sub-scores"></div>
+                    <div class="heatmap-viewer" id="heatmap-viewer" style="display:none;">
+                        <img id="heatmap-image" alt="Tampering heatmap">
+                        <button class="btn btn-outline btn-sm" id="toggle-heatmap">Toggle Heatmap</button>
+                    </div>
+                    <div class="tampering-details" id="tampering-details"></div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn btn-outline" id="export-json-btn">
+                    📥 Export as JSON
+                </button>
+                <button class="btn btn-outline" id="view-audit-btn">
+                    📋 View Audit Trail
+                </button>
+                <button class="btn btn-primary" id="new-scan-btn">
+                    🔄 New Scan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ AUDIT TRAIL ═══════════════ -->
+    <section class="section" id="audit" style="display:none;">
+        <div class="container">
+            <h2 class="section__title">Audit Trail</h2>
+            <div class="timeline" id="audit-timeline">
+                <p class="text-muted">No audit data available.</p>
+            </div>
+            <div class="audit-actions">
+                <button class="btn btn-outline" id="download-audit-btn">📥 Download Audit JSON</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section__title animate-on-scroll">About Sahayak</h2>
+
+            <div class="about-grid">
+                <div class="card card-glass animate-on-scroll">
+                    <h3>🌾 The Problem</h3>
+                    <p>Every year, millions of rural farmers in India try to get Kisan Credit Card (KCC) loans by submitting land records like khasra, khatauni, and pattadar passbooks. These handwritten documents in scripts like Devanagari, Telugu, Tamil, and Kannada are rejected by bank verification systems designed for typed PDFs — leaving honest farmers without credit.</p>
+                </div>
+                <div class="card card-glass animate-on-scroll">
+                    <h3>🤖 The Solution</h3>
+                    <p>Sahayak addresses this through a unified, three-layer AI pipeline that processes handwritten land records in approximately eight seconds and returns a verdict along with a visual heatmap and a full audit trail — all running locally without cloud dependencies.</p>
+                </div>
+                <div class="card card-glass animate-on-scroll">
+                    <h3>🔬 How It Works</h3>
+                    <div class="layer-list">
+                        <div class="layer-item">
+                            <span class="layer-badge">L1</span>
+                            <div><strong>Document Ingestion & OCR</strong><br>Image preprocessing + Tesseract OCR with Indic language packs</div>
+                        </div>
+                        <div class="layer-item">
+                            <span class="layer-badge">L2</span>
+                            <div><strong>Data Extraction & Verification</strong><br>Pattern-based field extraction + cross-state schema normalization</div>
+                        </div>
+                        <div class="layer-item">
+                            <span class="layer-badge">L3</span>
+                            <div><strong>Tampering Detection & Audit</strong><br>ELA + noise analysis + copy-move detection + visual heatmap</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-glass animate-on-scroll">
+                    <h3>🌐 Supported Languages</h3>
+                    <div class="lang-badges">
+                        <span class="lang-badge">🇮🇳 Hindi (Devanagari)</span>
+                        <span class="lang-badge">🇮🇳 Telugu</span>
+                        <span class="lang-badge">🇮🇳 Tamil</span>
+                        <span class="lang-badge">🇮🇳 Kannada</span>
+                        <span class="lang-badge">🇬🇧 English</span>
+                    </div>
+                    <h4 style="margin-top: 1rem;">Supported Documents</h4>
+                    <div class="lang-badges">
+                        <span class="lang-badge">Khasra</span>
+                        <span class="lang-badge">Khatauni</span>
+                        <span class="lang-badge">Pattadar Passbook</span>
+                        <span class="lang-badge">RTC</span>
+                        <span class="lang-badge">Patta Chitta</span>
+                        <span class="lang-badge">KCC Application</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">
+                <span class="logo-devanagari" style="font-size:1.2rem;">सहायक</span> — Empowering Rural India
+            </p>
+            <div class="footer__badges">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">FastAPI</span>
+                <span class="tech-badge">Tesseract OCR</span>
+                <span class="tech-badge">OpenCV</span>
+                <span class="tech-badge">Pillow</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════ TOAST CONTAINER ═══════════════ -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ═══════════════ SCRIPTS ═══════════════ -->
+    <script src="/static/js/animations.js"></script>
+    <script src="/static/js/upload.js"></script>
+    <script src="/static/js/results.js"></script>
+    <script src="/static/js/audit.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
