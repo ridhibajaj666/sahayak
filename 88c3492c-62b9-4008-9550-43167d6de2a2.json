@@ -1,0 +1,43 @@
+{
+  "document_id": "88c3492c-62b9-4008-9550-43167d6de2a2",
+  "created_at": "2026-06-24T17:24:23.434002+00:00",
+  "status": "completed",
+  "steps": [
+    {
+      "step_name": "layer_1_ocr",
+      "status": "failed",
+      "timestamp": "2026-06-24T17:24:23.434519+00:00",
+      "details": {
+        "error": "Tesseract OCR is not available."
+      }
+    },
+    {
+      "step_name": "layer_2_extraction",
+      "status": "completed",
+      "timestamp": "2026-06-24T17:24:23.434996+00:00",
+      "details": {
+        "fields": 0,
+        "validation_score": 0.0
+      }
+    },
+    {
+      "step_name": "layer_3_tampering",
+      "status": "completed",
+      "timestamp": "2026-06-24T17:25:13.802486+00:00",
+      "details": {
+        "tampering_score": 22.12
+      }
+    }
+  ],
+  "verdict": "SUSPICIOUS",
+  "confidence": 23.36,
+  "completed_at": "2026-06-24T17:25:13.802996+00:00",
+  "summary": {
+    "verdict": "SUSPICIOUS",
+    "confidence": 23.36,
+    "total_duration": 53.057,
+    "filename": "aebae593-1.png",
+    "language": "hin",
+    "document_type": "auto"
+  }
+}
